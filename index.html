@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VenteXpert - Maison & voiture, tout simplement</title>
+    <meta name="description" content="Découvrez nos services pour améliorer votre cadre de vie. Immobilier, climatisation, installation panneaux & caméras, déménagement et plus.">
+    
+    <!-- Google Fonts - Inter (sans-serif moderne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb', // Bleu vif
+                        secondary: '#1e40af', // Bleu foncé
+                        accent: '#dc2626', // Rouge pour les CTA
+                        dark: '#1f2937', // Gris foncé
+                        light: '#f3f4f6', // Gris clair
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'scale-up': 'scaleUp 0.3s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        scaleUp: {
+                            '0%': { transform: 'scale(0.95)' },
+                            '100%': { transform: 'scale(1)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* Styles CSS personnalisés avec fallback pour clip-path */
+        .hero-clip {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            -webkit-clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-clip {
+                clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+                -webkit-clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            }
+        }
+        
+        .testimonial-clip {
+            clip-path: circle(100% at 50% 50%);
+            -webkit-clip-path: circle(100% at 50% 50%);
+        }
+        
+        /* Fallback pour les navigateurs ne supportant pas clip-path */
+        @supports not (clip-path: circle(50% at 50% 50%)) {
+            .testimonial-clip {
+                border-radius: 50%;
+            }
+        }
+        
+        /* Animation de fond pour le hero */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .gradient-animate {
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-dark bg-white">
+    <!-- Header Sticky -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+                <img src="logoventexpert.png" alt="" width="55px" height="25px">
+            </a>
+            
+            <!-- Navigation Desktop -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-primary font-medium">Accueil</a>
+                <a href="#services" class="text-dark hover:text-primary transition">Services</a>
+                <a href="#temoignages" class="text-dark hover:text-primary transition">Témoignages</a>
+                <a href="#contact" class="text-dark hover:text-primary transition">Contact</a>
+                <a href="#apropos" class="text-dark hover:text-primary transition">À propos</a>
+                <a href="#contact" class="bg-accent text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition">Réserver</a>
+                <div class="flex space-x-4 ml-4">
+                    <a href="#" class="text-dark hover:text-primary transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-dark hover:text-primary transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </nav>
+            
+            <!-- Menu Mobile -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-button" class="text-dark focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#" class="text-primary font-medium py-2 border-b border-light">Accueil</a>
+                <a href="#services" class="text-dark hover:text-primary transition py-2 border-b border-light">Services</a>
+                <a href="#temoignages" class="text-dark hover:text-primary transition py-2 border-b border-light">Témoignages</a>
+                <a href="#contact" class="text-dark hover:text-primary transition py-2 border-b border-light">Contact</a>
+                <a href="#apropos" class="text-dark hover:text-primary transition py-2 border-b border-light">À propos</a>
+                <a href="#contact" class="bg-accent text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition text-center my-2">Réserver</a>
+                <div class="flex justify-center space-x-6 py-3">
+                    <a href="#" class="text-dark hover:text-primary transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                    <a href="#" class="text-dark hover:text-primary transition"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-clip bg-gradient-to-r from-primary to-secondary gradient-animate pt-24 pb-32 md:pt-32 md:pb-48 text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-2xl mx-auto text-center animate-fade-in">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Maison & voiture, tout simplement</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Découvrez nos services pour améliorer votre cadre de vie.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#services" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 transform hover:scale-105">Découvrir nos services</a>
+                    <a href="#contact" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition duration-300">Nous contacter</a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-black/20 z-0"></div>
+    </section>
+
+    <!-- Qui Sommes-Nous Section -->
+    <section class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">VenteXpert, expert de l'immobilier et de l'habitat</h2>
+                <p class="text-lg text-dark/80 mb-8">Depuis 2024, nous accompagnons nos clients dans l'amélioration de leur cadre de vie. Notre expertise couvre tous les aspects de l'habitat, de l'immobilier à la décoration, en passant par les installations techniques et l'entretien.</p>
+                <a href="#" class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-secondary transition duration-300">En savoir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16">
+        <section id="services" class="py-16 bg-white"></section>
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Nos services</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+                        <i class="fas fa-home text-5xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Immobilier</h3>
+                        <p class="text-dark/70 mb-4">Solution complète pour l'achat, la vente et la location de biens immobiliers.</p>
+                        <a href="#" class="text-primary font-medium hover:underline">En savoir plus →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+                        <i class="fas fa-snowflake text-5xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Climatisation</h3>
+                        <p class="text-dark/70 mb-4">Installation et entretien de systèmes de climatisation haut de gamme.</p>
+                        <a href="#" class="text-primary font-medium hover:underline">En savoir plus →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+                        <i class="fas fa-camera text-5xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Installation Panneaux & Caméras</h3>
+                        <p class="text-dark/70 mb-4">Sécurisez votre habitat avec nos solutions de surveillance modernes.</p>
+                        <a href="#" class="text-primary font-medium hover:underline">En savoir plus →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+                        <i class="fas fa-truck-moving text-5xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Déménagement</h3>
+                        <p class="text-dark/70 mb-4">Service de déménagement complet et sécurisé pour tous vos biens.</p>
+                        <a href="#" class="text-primary font-medium hover:underline">En savoir plus →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+                        <i class="fas fa-couch text-5xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Décoration / Aménagement</h3>
+                        <p class="text-dark/70 mb-4">Transformez votre intérieur avec nos conseils en décoration et aménagement.</p>
+                        <a href="#" class="text-primary font-medium hover:underline">En savoir plus →</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-r from-blue-50 to-blue-100 flex items-center justify-center">
+                        <i class="fas fa-broom text-5xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Nettoyage</h3>
+                        <p class="text-dark/70 mb-4">Service de nettoyage professionnel pour un intérieur impeccable.</p>
+                        <a href="#" class="text-primary font-medium hover:underline">En savoir plus →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages Section -->
+    <section class="py-16 bg-primary/5">
+        <section id="temoignages" class="py-16 bg-white"></section>
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Ils nous font confiance</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Témoignage 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mr-4">JD</div>
+                        <div>
+                            <h4 class="font-bold">Jean Dupont</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-dark/80">"Excellent service pour notre déménagement. L'équipe a été professionnelle et attentionnée. Tout est arrivé en parfait état."</p>
+                </div>
+                
+                <!-- Témoignage 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mr-4">MS</div>
+                        <div>
+                            <h4 class="font-bold">Marie Simon</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-dark/80">"Installation de la climatisation rapide et efficace. Le technicien était compétent et a expliqué le fonctionnement en détail."</p>
+                </div>
+                
+                <!-- Témoignage 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mr-4">TL</div>
+                        <div>
+                            <h4 class="font-bold">Thomas Leroy</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-dark/80">"Conseils immobiliers pertinents qui nous ont permis de trouver la maison parfaite en un temps record."</p>
+                </div>
+            </div>
+            
+           
+        </div>
+    </section>
+
+    <!-- Contact Express Section -->
+    <section class="py-16 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Besoin d'un devis ou d'un service ?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">Nous sommes à votre disposition pour répondre à toutes vos questions et vous proposer des solutions adaptées.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Réserver maintenant</a>
+                <a href="#" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition duration-300">Démarrer le chat</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réseaux Sociaux Section -->
+    <section class="py-16">
+        <section id="apropos" class="py-16 bg-white"></section>
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Suivez-nous sur les réseaux</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <!-- Post 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <i class="fab fa-instagram text-4xl text-pink-600"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-dark/80">Découvrez nos dernières réalisations en décoration intérieure #design #interieur</p>
+                    </div>
+                </div>
+                
+                <!-- Post 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <i class="fab fa-facebook text-4xl text-blue-600"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-dark/80">Témoignage client : installation de caméras de surveillance #securité #habitat</p>
+                    </div>
+                </div>
+                
+                <!-- Post 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition duration-300">
+                    <div class="h-48 bg-gray-200 flex items-center justify-center">
+                        <i class="fab fa-instagram text-4xl text-pink-600"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-dark/80">Conseils pour préparer votre déménagement sans stress #astuces #demenagement</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mt-12">
+                <a href="#" class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center text-xl hover:bg-secondary transition duration-300">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-pink-600 text-white flex items-center justify-center text-xl hover:bg-pink-700 transition duration-300">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-blue-400 text-white flex items-center justify-center text-xl hover:bg-blue-500 transition duration-300">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center text-xl hover:bg-red-700 transition duration-300">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+     <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Contactez-nous</h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Nom complet</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                      
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-lg transition">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+                
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Colonne 1 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4"></h3>
+                    <p class="mb-4 text-white/80">Expert en immobilier et services pour l'habitat depuis 2024.</p>
+                    <p class="text-white/80"><i class="fas fa-map-marker-alt mr-2"></i> Port-au-Prince, Haiti</p>
+                    <p class="text-white/80"><i class="fas fa-phone mr-2"></i> +509</p>
+                    <p class="text-white/80"><i class="fas fa-envelope mr-2"></i> contact@ventexpert.fr</p>
+                </div>
+                
+                <!-- Colonne 2 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Navigation rapide</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/80 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-white transition">À propos</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-white transition">Services</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-white transition">Témoignages</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 3 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Newsletter</h3>
+                    <p class="mb-4 text-white/80">Abonnez-vous pour recevoir nos actualités et offres spéciales.</p>
+                    <form class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded bg-dark/90 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                        <button type="submit" class="bg-primary text-white px-4 py-2 rounded hover:bg-secondary transition">S'abonner</button>
+                    </form>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-white/80 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white/80 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white/80 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white/80 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-white/60 text-sm">© 2024 VenteXpert. Tous droits réservés.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-white/60 hover:text-white text-sm transition">Mentions légales</a>
+                    <a href="#" class="text-white/60 hover:text-white text-sm transition">Politique de confidentialité</a>
+                    <a href="#" class="text-white/60 hover:text-white text-sm transition">CGV</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Bubble -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button class="w-16 h-16 rounded-full bg-accent text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110">
+            <i class="fas fa-comment-dots text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Scripts JS -->
+    <script>
+        // Menu mobile toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            
+            // Animation avec Anime.js
+            anime({
+                targets: '#mobile-menu',
+                opacity: [0, 1],
+                height: ['0px', 'auto'],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        });
+        
+        // Animation au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation Hero avec Anime.js
+            anime.timeline({
+                easing: 'easeOutExpo',
+                duration: 800
+            })
+            .add({
+                targets: '.hero-clip h1',
+                opacity: [0, 1],
+                translateY: [30, 0]
+            })
+            .add({
+                targets: '.hero-clip p',
+                opacity: [0, 1],
+                translateY: [20, 0]
+            }, '-=600')
+            .add({
+                targets: '.hero-clip a',
+                opacity: [0, 1],
+                translateY: [10, 0],
+                delay: anime.stagger(100)
+            }, '-=600');
+            
+            // Animation des cartes services
+            anime({
+                targets: '.grid > div',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                delay: anime.stagger(100, {start: 300}),
+                easing: 'easeOutExpo'
+            });
+            
+            // Animation des témoignages
+            anime({
+                targets: '.testimonial-clip',
+                scale: [0.9, 1],
+                opacity: [0, 1],
+                duration: 600,
+                delay: anime.stagger(100),
+                easing: 'easeOutElastic'
+            });
+            
+            // Observer pour les animations au scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-scale-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {threshold: 0.1});
+            
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
